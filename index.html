@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programa de Influenciadores  Amorim Global</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:   #12193d;
+  --blue:   #004dff;
+  --neon:   #00ff5f;
+  --dark:   #2e2e38;
+  --mid:    #7b7b7b;
+  --white:  #ffffff;
+  --off:    #f5f6fa;
+  --border: #e2e5f0;
+  --blt:    rgba(0,77,255,.07);
+  --bmd:    rgba(0,77,255,.15);
+  --line:   #c8cde4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Open Sans',sans-serif;background:var(--white);color:var(--dark);font-size:14px;line-height:1.65}
+
+/* ── SIDEBAR ── */
+.sidebar{position:fixed;top:0;left:0;width:232px;height:100vh;background:var(--navy);display:flex;flex-direction:column;z-index:100;overflow-y:auto}
+.sb-brand{padding:26px 22px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-logo{font-size:14.5px;font-weight:700;color:var(--white);line-height:1.35}
+.sb-logo .g{color:var(--neon)}
+.sidebar nav{padding:12px 0;flex:1}
+.ng{font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.2);padding:14px 22px 4px;font-weight:700}
+.nl{display:flex;align-items:center;gap:8px;padding:7px 22px;color:rgba(255,255,255,.45);text-decoration:none;font-size:12px;border-left:2px solid transparent;transition:all .15s}
+.nl:hover,.nl.active{color:var(--white);border-left-color:var(--neon);background:rgba(255,255,255,.04)}
+.nl .n{font-size:9px;font-weight:700;color:var(--neon);opacity:.65;min-width:13px}
+.sb-foot{padding:12px 22px;border-top:1px solid rgba(255,255,255,.07);font-size:9px;color:rgba(255,255,255,.18);line-height:1.6}
+
+/* ── PROGRESS ── */
+.progress{position:fixed;top:0;left:232px;right:0;height:2px;background:var(--neon);transform-origin:left;transform:scaleX(0);z-index:200}
+
+/* ── MAIN ── */
+.main{margin-left:232px}
+
+/* ── HERO ── */
+.hero{background:var(--navy);padding:64px 60px 52px;position:relative;overflow:hidden;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero::before{content:'';position:absolute;top:0;right:0;width:460px;height:460px;background:radial-gradient(circle at 70% 30%,rgba(0,77,255,.16),transparent 65%)}
+.hero::after{content:'';position:absolute;bottom:-30px;left:200px;width:300px;height:300px;background:radial-gradient(circle,rgba(0,255,95,.05),transparent 60%)}
+.hero-eye{font-size:8.5px;letter-spacing:3px;text-transform:uppercase;color:var(--neon);font-weight:700;margin-bottom:10px;position:relative;z-index:1}
+.hero h1{font-size:42px;font-weight:800;color:var(--white);line-height:1.05;letter-spacing:-1.5px;margin-bottom:10px;position:relative;z-index:1;max-width:500px}
+.hero h1 span{color:var(--neon)}
+.hero-desc{font-size:13.5px;color:rgba(255,255,255,.42);max-width:440px;position:relative;z-index:1}
+
+/* ── SECTIONS ── */
+.section{padding:48px 60px;border-bottom:1px solid var(--border)}
+.section:last-of-type{border-bottom:none}
+.sec-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.sec-num{font-size:8.5px;font-weight:700;letter-spacing:1.5px;color:var(--blue);background:var(--blt);border:1px solid var(--bmd);padding:3px 9px;border-radius:3px;white-space:nowrap;margin-top:5px}
+.sec-title h2{font-size:22px;font-weight:800;letter-spacing:-.5px;color:var(--navy)}
+.sec-title p{font-size:12px;color:var(--mid);margin-top:3px}
+
+/* ══════════════════════════
+   FLOW  layout usando CSS Grid absoluto
+   Cada nó tem posição fixa via inline style
+   As linhas conectoras são um SVG de fundo
+══════════════════════════ */
+.flow-wrap{
+  position:relative;
+  width:680px;
+  height:510px;
+}
+
+/* SVG com as linhas de fundo */
+.flow-lines{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  pointer-events:none;
+  overflow:visible;
+}
+
+/* nó genérico */
+.fn{
+  background:var(--white);
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  padding:20px 20px 18px;
+  box-shadow:0 2px 10px rgba(18,25,61,.04);
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.fn:hover{border-color:var(--blue);box-shadow:0 6px 20px rgba(0,77,255,.09);transform:translateY(-2px)}
+.fn.hi{border-color:var(--blue);background:linear-gradient(135deg,var(--white),var(--blt))}
+.fn-step{font-size:8px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.fn-title{font-size:15px;font-weight:700;color:var(--navy);line-height:1.25;margin-bottom:8px}
+.fn-desc{font-size:12px;color:var(--mid);line-height:1.6}
+.fn-ref{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;color:var(--blue);border-bottom:1px solid var(--bmd);text-decoration:none}
+
+/* remove flow-wrap absolute positioning artefacts */
+.flow-wrap,.flow-lines{display:none}
+
+/* caixa de confirmação */
+.fn-confirm{
+  position:absolute;
+  background:rgba(0,255,95,.06);
+  border:1.5px dashed rgba(0,200,70,.35);
+  border-radius:10px;
+  padding:14px 18px;
+  display:flex;align-items:center;gap:10px;
+  font-size:11.5px;color:#0a6e30;font-weight:700;line-height:1.4;
+}
+.fn-confirm .sub{font-size:10px;font-weight:400;color:#3a9a5a;margin-top:2px}
+
+/* ── EML ── */
+.eml-wrap{border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:0 3px 16px rgba(18,25,61,.06);max-width:680px}
+.eml-chrome{background:#eef0f7;padding:10px 16px;display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.eml-chrome:hover{border-bottom-color:var(--border)}
+.edots{display:flex;gap:5px}
+.ed{width:11px;height:11px;border-radius:50%}
+.echrome-lbl{font-size:11.5px;color:var(--mid);margin-left:4px;flex:1}
+.echrome-lbl strong{color:var(--dark)}
+.ehint{font-size:10px;color:var(--blue);font-weight:700}
+.eml-body-wrap{display:none}
+.eml-wrap.open .eml-body-wrap{display:block}
+.eml-wrap.open .eml-chrome{border-bottom-color:var(--border)}
+.eml-meta{background:var(--white);padding:13px 20px;border-bottom:1px solid var(--off)}
+.emr{display:flex;gap:9px;font-size:12px;padding:2px 0}
+.emr .lb{color:var(--mid);min-width:50px}
+.eml-body{padding:22px 20px;background:var(--white);font-size:12.5px;line-height:1.78;color:#2c2c2c}
+.eml-body p{margin-bottom:10px}
+.ecallout{background:var(--blt);border-left:3px solid var(--blue);padding:11px 13px;border-radius:0 6px 6px 0;font-size:12px;margin:14px 0;line-height:1.65}
+.esign{margin-top:16px;line-height:1.8}
+.eps{font-size:11px;color:var(--mid);margin-top:10px;font-style:italic}
+
+/* ── LINK CARDS ── */
+.lcard{border:1px solid var(--border);border-radius:10px;overflow:hidden;display:block;text-decoration:none;color:inherit;transition:all .2s}
+.lcard:hover{border-color:var(--blue);box-shadow:0 6px 22px rgba(0,77,255,.1);transform:translateY(-2px)}
+.lch{padding:26px 30px;color:var(--white);position:relative;overflow:hidden}
+.lch.navy{background:var(--navy)}
+.lch.green{background:linear-gradient(135deg,#0f4c2a,#1a6b3a)}
+.lch.blue{background:linear-gradient(135deg,var(--navy),var(--blue))}
+.lch::after{content:attr(data-bg);position:absolute;right:-6px;bottom:-14px;font-size:84px;font-weight:800;color:rgba(255,255,255,.04);line-height:1;pointer-events:none}
+.ltag{font-size:8.5px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;margin-bottom:7px}
+.ltag.neon{color:var(--neon)}
+.ltag.glt{color:rgba(0,255,95,.65)}
+.lch h3{font-size:17px;font-weight:800;letter-spacing:-.3px;margin-bottom:4px}
+.lch p{font-size:11.5px;color:rgba(255,255,255,.42)}
+.lpills{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.lpill{font-size:9px;background:rgba(255,255,255,.1);padding:3px 9px;border-radius:20px;color:rgba(255,255,255,.55)}
+.lms{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:13px}
+.lm{background:rgba(255,255,255,.06);border-radius:8px;padding:9px 7px;text-align:center}
+.lm .mn{font-size:19px;font-weight:800;color:var(--white);line-height:1}
+.lm .ml{font-size:8px;color:rgba(255,255,255,.28);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.lcf{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);background:var(--white)}
+.lcf h4{font-size:13px;font-weight:700;color:var(--navy)}
+.lcf p{font-size:11px;color:var(--mid);margin-top:2px}
+.lbtn{display:inline-flex;align-items:center;gap:5px;background:var(--navy);color:var(--white);font-size:11.5px;font-weight:700;padding:8px 16px;border-radius:6px;text-decoration:none;transition:background .2s;white-space:nowrap}
+.lbtn:hover{background:var(--blue)}
+.lbtn.gr{background:#0f4c2a}.lbtn.gr:hover{background:#1a6b3a}
+
+/* ── ACCORDION ── */
+.acc{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.aci{border-bottom:1px solid var(--border)}
+.aci:last-child{border-bottom:none}
+.act{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;cursor:pointer;background:var(--white);transition:background .15s;user-select:none}
+.act:hover{background:var(--off)}
+.acl{display:flex;align-items:center;gap:11px}
+.aic{width:34px;height:34px;border-radius:7px;background:var(--blt);border:1px solid var(--bmd);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.att{font-size:13px;font-weight:700;color:var(--navy)}
+.ats{font-size:11px;color:var(--mid);margin-top:1px}
+.ach{width:20px;height:20px;border-radius:50%;background:var(--off);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--mid);font-size:10px;flex-shrink:0;transition:transform .25s}
+.aci.open .ach{transform:rotate(180deg);background:var(--blt);color:var(--blue)}
+.acb{display:none;padding:0 20px 20px;background:var(--off);border-top:1px solid var(--border)}
+.aci.open .acb{display:block}
+
+/* kit grid */
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kc{border:1px solid var(--border);border-radius:8px;padding:18px;background:var(--white)}
+.kc:hover{border-color:var(--blue)}
+.kc .ki{font-size:18px;margin-bottom:8px}
+.kc h4{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:7px}
+.kc ul{list-style:none}
+.kc ul li{font-size:11.5px;color:var(--mid);padding:3.5px 0;display:flex;align-items:flex-start;gap:6px;border-bottom:1px solid var(--off)}
+.kc ul li:last-child{border-bottom:none}
+.kc ul li::before{content:'→';color:var(--blue);font-size:9.5px;margin-top:2px;flex-shrink:0}
+
+/* ── TIP ── */
+.tip{background:var(--blt);border:1px solid var(--bmd);border-radius:8px;padding:12px 15px;font-size:12px;line-height:1.6;color:var(--dark);margin-top:16px}
+.tip strong{color:var(--blue)}
+
+/* ── FOOTER ── */
+.doc-footer{background:var(--navy);padding:28px 60px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.df-logo{font-size:14px;font-weight:800;color:var(--white)}
+.df-logo .g{color:var(--neon)}
+.df-btn{background:var(--white);color:var(--navy);border:none;padding:9px 20px;border-radius:6px;font-family:'Open Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s}
+.df-btn:hover{background:var(--neon)}
+
+@media print{
+  .sidebar,.progress{display:none}
+  .main{margin-left:0}
+  .hero,.doc-footer,.lch{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .section{page-break-inside:avoid}
+  .acb,.eml-body-wrap{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="prog"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-logo">Amorim <span class="g">Global</span><br>× Influenciadores</div>
+  </div>
+  <nav>
+    <div class="ng">Visão Geral</div>
+    <a class="nl" href="#fluxo"><span class="n">01</span> Fluxo de Prospecção</a>
+    <div class="ng">Materiais</div>
+    <a class="nl" href="#eml"><span class="n">02</span> E<span>mail</span> de Prospecção</a>
+    <a class="nl" href="#apresentacao"><span class="n">03</span> Apresentação</a>
+    <a class="nl" href="#cadastro"><span class="n">04</span> Planilha de Cadastro</a>
+    <a class="nl" href="#kit"><span class="n">05</span> Kit Marketing</a>
+    <a class="nl" href="#eml-onb"><span class="n">06</span> E<span>mail</span> de Onboarding</a>
+    <div class="ng">Plataformas</div>
+    <a class="nl" href="#banners"><span class="n">07</span> Portal de Banners</a>
+    <a class="nl" href="#parceiros"><span class="n">08</span> Base de Parceiros</a>
+  </nav>
+  <div class="sb-foot">partners&#64;amorimglobal.com</div>
+</aside>
+
+<main class="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eye">Documento Operacional Interno</div>
+  <h1>Programa de<br><span>Influenciadores</span></h1>
+  <p class="hero-desc">Guia completo de prospecção, onboarding e gestão de produtores de conteúdo parceiros.</p>
+</section>
+
+<!-- ═══════════ 01  FLUXO ═══════════ -->
+<section class="section" id="fluxo">
+  <div class="sec-head">
+    <span class="sec-num">01</span>
+    <div class="sec-title">
+      <h2>Fluxo de Prospecção</h2>
+      <p>Passo a passo desde a identificação até a ativação da parceria</p>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:16px;">
+
+    <!-- Linha 1: passos 01 02 03 -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+
+      <div class="fn hi" style="position:static;width:auto;">
+        <div class="fn-step">Passo 01</div>
+        <div class="fn-title">Identificação</div>
+        <div class="fn-desc">Mapeie perfis alinhados à marca, nicho, valores e audiência.</div>
+      </div>
+
+      <div class="fn" style="position:static;width:auto;">
+        <div class="fn-step">Passo 02</div>
+        <div class="fn-title">Qualificação</div>
+        <div class="fn-desc">Analise métricas, histórico de marcas e autenticidade da audiência.</div>
+      </div>
+
+      <div class="fn" style="position:static;width:auto;">
+        <div class="fn-step">Passo 03</div>
+        <div class="fn-title">Primeiro Contato</div>
+        <div class="fn-desc">Envio do e<span>mail</span> personalizado com proposta de reunião.</div>
+        <a class="fn-ref" href="#eml">→ E<span>mail</span> de Prospecção</a>
+      </div>
+
+    </div>
+
+    <!-- Linha 2: passos 04 05 06 07 -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+
+      <div class="fn" style="position:static;width:auto;">
+        <div class="fn-step">Passo 04</div>
+        <div class="fn-title">Reunião Comercial</div>
+        <div class="fn-desc">Apresente o programa e a proposta. Ouça os objetivos do influenciador.</div>
+        <a class="fn-ref" href="#apresentacao">→ Apresentação</a>
+      </div>
+
+      <div class="fn" style="position:static;width:auto;">
+        <div class="fn-step">Passo 05</div>
+        <div class="fn-title">Cadastro</div>
+        <div class="fn-desc">Preencha a planilha após contrato assinado.</div>
+        <a class="fn-ref" href="#cadastro">→ Planilha</a>
+      </div>
+
+      <div class="fn" style="position:static;width:auto;">
+        <div class="fn-step">Passo 06</div>
+        <div class="fn-title">Onboarding</div>
+        <div class="fn-desc">Kit Marketing + e<span>mail</span> de boas-vindas + link rastreável único.</div>
+        <a class="fn-ref" href="#kit">→ Kit Marketing</a>
+      </div>
+
+      <div class="fn hi" style="position:static;width:auto;">
+        <div class="fn-step">Passo 07</div>
+        <div class="fn-title">Gestão Contínua</div>
+        <div class="fn-desc">Monitore resultados, dê feedback e avalie renovação a cada ciclo.</div>
+        <a class="fn-ref" href="#parceiros">→ Base de Parceiros</a>
+      </div>
+
+    </div>
+  </div><!-- /flow-grid -->
+
+  <div class="tip"><strong>Regra de ouro:</strong> Nunca avance para o cadastro sem contrato assinado. Follow-up máximo de 3 tentativas com intervalo de 3 dias.</div>
+</section>
+
+<!-- ═══════════ 02  E-MAIL PROSPECÇÃO ═══════════ -->
+<section class="section" id="eml">
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <div class="sec-title">
+      <h2>E<span>mail</span> de Prospecção</h2>
+      <p>Modelo oficial para o primeiro contato com influenciadores prospectados</p>
+    </div>
+  </div>
+
+  <div class="eml-wrap" id="eProsp">
+    <div class="eml-chrome" onclick="toggleEml('eProsp')">
+      <div class="edots">
+        <div class="ed" style="background:#ff5f57"></div>
+        <div class="ed" style="background:#febc2e"></div>
+        <div class="ed" style="background:#28c840"></div>
+      </div>
+      <span class="echrome-lbl"><strong>Para:</strong> [Nome do Influenciador] &nbsp;·&nbsp; <strong>Assunto:</strong> Parceria exclusiva para você 🤝</span>
+      <span class="ehint">Clique para expandir ↓</span>
+    </div>
+    <div class="eml-body-wrap">
+      <div class="eml-meta">
+        <div class="emr"><span class="lb">De:</span><span>[Seu Nome]  Parcerias Amorim Global · partners&#64;amorimglobal.com</span></div>
+        <div class="emr"><span class="lb">Para:</span><span>[Nome do Influenciador] &lt;[e<span>mail</span>]&gt;</span></div>
+        <div class="emr"><span class="lb">Assunto:</span><span><strong>Parceria exclusiva para você, [Nome] 🤝</strong></span></div>
+      </div>
+      <div class="eml-body">
+        <p>Olá, <strong>[Nome]</strong>!</p>
+        <p>Vi o seu vídeo sobre [mencionar conteúdo específico] e fiquei pensando em você enquanto a gente estruturava algo aqui na Amorim Global. Não é o tipo de mensagem que mando para todo mundo, mas o jeito como você fala sobre [tema do canal] faz muito sentido com o que a gente faz.</p>
+        <p>A Amorim Global é uma consultoria internacional especializada em imigração, tributação e cidadania. Atendemos pessoas que estão saindo do Brasil ou já vivem fora  exatamente quem acompanha o seu canal.</p>
+        <div class="ecallout">
+          A proposta é direta: você menciona a Amorim do jeito que fizer sentido para a sua audiência, com um link exclusivo seu. Cada cliente que fechar serviço por esse link gera <strong>10% de comissão</strong> para você  e seus seguidores ganham <strong>10% de desconto</strong> no serviço.<br><br>
+          Sem roteiro engessado, sem investimento. Só a sua voz falando sobre algo que já é relevante para quem te acompanha.
+        </div>
+        <p>Se fizer sentido, fico feliz em bater um papo de 30 minutos para te contar mais. Pode responder aqui ou me chamar no WhatsApp: <strong>[número]</strong>.</p>
+        <p>Abraços,<br><strong>[Seu Nome]</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip"><strong>Personalização é tudo:</strong> Mencione sempre um conteúdo específico do influenciador. Se não houver resposta em 3 dias, faça um follow-up curto e direto via WhatsApp.</div>
+</section>
+
+<!-- ═══════════ 03  APRESENTAÇÃO ═══════════ -->
+<section class="section" id="apresentacao">
+  <div class="sec-head">
+    <span class="sec-num">03</span>
+    <div class="sec-title">
+      <h2>Apresentação Comercial</h2>
+      <p>Deck online para reuniões com influenciadores  enviar 24h antes da reunião</p>
+    </div>
+  </div>
+  <a href="https://produtor-conteudo-apresentacao.netlify.app" target="_blank" class="lcard">
+    <div class="lch navy" data-bg="DECK">
+      <div class="ltag neon">Apresentação Online</div>
+      <h3>Seu conteúdo. Seu link. Sua comissão.</h3>
+      <p>Deck completo sobre a Amorim, benefícios do programa, tabela de comissões e simulações de ganho por nicho</p>
+      <div class="lpills">
+        <span class="lpill">10% comissão</span>
+        <span class="lpill">49 países</span>
+        <span class="lpill">Simulador de ganhos</span>
+        <span class="lpill">Tabela de serviços</span>
+      </div>
+    </div>
+    <div class="lcf">
+      <div>
+        <h4>Apresentação  Programa de Influenciadores</h4>
+        <p>produtor-conteudo-apresentacao.netlify.app</p>
+      </div>
+      <span class="lbtn">Abrir apresentação →</span>
+    </div>
+  </a>
+</section>
+
+<!-- ═══════════ 04  PLANILHA ═══════════ -->
+<section class="section" id="cadastro">
+  <div class="sec-head">
+    <span class="sec-num">04</span>
+    <div class="sec-title">
+      <h2>Planilha de Cadastro</h2>
+      <p>Preencher somente após contrato assinado</p>
+    </div>
+  </div>
+  <a href="https://docs.google.com/spreadsheets/d/1jwkT-LE8pbQBVZNa1KtrcBF6g7GQ3YtyolMfwpeoCaQ/edit?gid=604489618#gid=604489618" target="_blank" class="lcard">
+    <div class="lch green" data-bg="XLS">
+      <div class="ltag glt">Google Sheets</div>
+      <h3>Cadastro de Influenciadores</h3>
+      <p>Dados completos de perfil, contato, métricas e pagamento</p>
+      <div class="lpills">
+        <span class="lpill">Nome &amp; @</span>
+        <span class="lpill">E<span>mail</span> &amp; WhatsApp</span>
+        <span class="lpill">CPF / CNPJ</span>
+        <span class="lpill">Plataformas</span>
+        <span class="lpill">Seguidores</span>
+        <span class="lpill">Nicho</span>
+        <span class="lpill">Dados bancários / Pix</span>
+      </div>
+    </div>
+    <div class="lcf">
+      <div>
+        <h4>Planilha de Cadastro  Google Sheets</h4>
+        <p>Preencher somente após assinatura do contrato</p>
+      </div>
+      <span class="lbtn gr">Abrir planilha →</span>
+    </div>
+  </a>
+  <div class="tip"><strong>Regra de cadastro:</strong> Somente cadastre o influenciador após contrato assinado e, posteriormente, envio do kit marketing entregue.</div>
+</section>
+
+<!-- ═══════════ 05  KIT MARKETING ═══════════ -->
+<section class="section" id="kit">
+  <div class="sec-head">
+    <span class="sec-num">05</span>
+    <div class="sec-title">
+      <h2>Kit Marketing</h2>
+      <p>Documento personalizado enviado a cada influenciador após confirmação da parceria</p>
+    </div>
+  </div>
+
+  <div class="acc">
+    <div class="aci open">
+      <div class="act" onclick="toggleAcc(this)">
+        <div class="acl">
+          <div class="aic">📦</div>
+          <div><div class="att">O que compõe o Kit</div><div class="ats">Conteúdo padrão enviado a cada novo parceiro</div></div>
+        </div>
+        <div class="ach">▾</div>
+      </div>
+      <div class="acb">
+        <div class="kg" style="margin-top:14px">
+          <div class="kc">
+            <div class="ki">🎨</div>
+            <h4>Identidade Visual</h4>
+            <ul>
+              <li>Logos em PNG e SVG</li>
+              <li>Paleta de cores e fontes da marca</li>
+              <li>Manual resumido de identidade visual</li>
+            </ul>
+          </div>
+          <div class="kc">
+            <div class="ki">✍️</div>
+            <h4>Contexto sobre a Amorim</h4>
+            <ul>
+              <li>Quem é a Amorim Global e o que faz</li>
+              <li>Serviços relevantes para a audiência do parceiro</li>
+              <li>Tom de voz e linguagem da marca</li>
+            </ul>
+          </div>
+          <div class="kc">
+            <div class="ki">🎁</div>
+            <h4>Benefícios da Parceria</h4>
+            <ul>
+              <li>Link rastreável único e personalizado</li>
+              <li>10% de comissão por indicação convertida</li>
+              <li>10% de desconto para seguidores</li>
+              <li>25% de desconto para uso pessoal</li>
+            </ul>
+          </div>
+          <div class="kc">
+            <div class="ki">🖼️</div>
+            <h4>Materiais Visuais</h4>
+            <ul>
+              <li>Acesso ao portal de banners</li>
+              <li>Peças prontas por plataforma</li>
+              <li>Materiais adaptáveis ao canal do parceiro</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aci">
+      <div class="act" onclick="toggleAcc(this)">
+        <div class="acl">
+          <div class="aic">✏️</div>
+          <div><div class="att">Como personalizar para cada influenciador</div><div class="ats">Campos que mudam a cada novo Kit</div></div>
+        </div>
+        <div class="ach">▾</div>
+      </div>
+      <div class="acb" style="padding-top:14px">
+        <p style="font-size:12.5px;color:var(--mid);margin-bottom:13px">Mantenha a estrutura do template base e personalize apenas os campos abaixo:</p>
+        <table style="width:100%;border-collapse:collapse;font-size:12px;border-radius:7px;overflow:hidden">
+          <thead><tr style="background:var(--navy);color:white">
+            <th style="padding:9px 13px;text-align:left;font-size:9.5px;letter-spacing:1px;text-transform:uppercase">Campo</th>
+            <th style="padding:9px 13px;text-align:left;font-size:9.5px;letter-spacing:1px;text-transform:uppercase">O que preencher</th>
+          </tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 13px;font-weight:700;color:var(--navy)">Nome &amp; @</td><td style="padding:9px 13px;color:var(--mid)">Nome artístico e handle nas redes sociais</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 13px;font-weight:700;color:var(--navy)">Canal principal</td><td style="padding:9px 13px;color:var(--mid)">YouTube, Instagram, TikTok  com número de seguidores</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 13px;font-weight:700;color:var(--navy)">Nicho &amp; Público</td><td style="padding:9px 13px;color:var(--mid)">Tema principal e perfil demográfico da audiência</td></tr>
+            <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 13px;font-weight:700;color:var(--navy)">Serviços relevantes</td><td style="padding:9px 13px;color:var(--mid)">Quais serviços da Amorim fazem mais sentido para a audiência dele</td></tr>
+            <tr><td style="padding:9px 13px;font-weight:700;color:var(--navy)">Link rastreável</td><td style="padding:9px 13px;color:var(--mid)">Link único gerado e enviado pela Amorim</td></tr>
+          </tbody>
+        </table>
+        <div class="tip" style="margin-top:13px"><strong>Template base:</strong> Use o <a href="https://docs.google.com/document/d/1GqWQ3D88t-nxKVdpMWjfRTtwOK9WbDvNdRQCm_Y17S8/edit?tab=t.0" target="_blank" style="color:var(--blue);font-weight:700">template de Kit Marketing</a> como modelo de referência ao criar novos kits.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 06  E-MAIL ONBOARDING ═══════════ -->
+<section class="section" id="eml-onb">
+  <div class="sec-head">
+    <span class="sec-num">06</span>
+    <div class="sec-title">
+      <h2>E<span>mail</span> de Onboarding</h2>
+      <p>Enviado após contrato assinado, com boas-vindas e kit marketing em anexo</p>
+    </div>
+  </div>
+
+  <div class="eml-wrap" id="eOnb">
+    <div class="eml-chrome" onclick="toggleEml('eOnb')">
+      <div class="edots">
+        <div class="ed" style="background:#ff5f57"></div>
+        <div class="ed" style="background:#febc2e"></div>
+        <div class="ed" style="background:#28c840"></div>
+      </div>
+      <span class="echrome-lbl"><strong>Para:</strong> [Nome do Influenciador] &nbsp;·&nbsp; <strong>Assunto:</strong> Bem-vindo(a) à Amorim Global! 🚀</span>
+      <span class="ehint">Clique para expandir ↓</span>
+    </div>
+    <div class="eml-body-wrap">
+      <div class="eml-meta">
+        <div class="emr"><span class="lb">De:</span><span>[Seu Nome]  Parcerias Amorim Global · partners&#64;amorimglobal.com</span></div>
+        <div class="emr"><span class="lb">Para:</span><span>[Nome do Influenciador] &lt;[e<span>mail</span>]&gt;</span></div>
+        <div class="emr"><span class="lb">Assunto:</span><span><strong>Bem-vindo(a) à Amorim Global! Seu kit está aqui 🚀</strong></span></div>
+        <div class="emr"><span class="lb">Anexo:</span><span>Kit_Marketing_[Nome].pdf</span></div>
+      </div>
+      <div class="eml-body">
+        <p><strong>[Nome]</strong>, seja muito bem-vindo(a) à Amorim Global! 🎉</p>
+        <p>É oficial. Em anexo você encontra o seu Kit Marketing  tem tudo que você precisa saber sobre a Amorim, os serviços mais relevantes para a sua audiência e como falar sobre eles de forma natural.</p>
+        <div class="ecallout">
+          <strong>Para começar, duas coisas importantes:</strong><br><br>
+          <strong>Seu link exclusivo:</strong> [link único]<br>
+          Esse link é só seu. Pode colocar na bio, mencionar nos vídeos ou stories  onde fizer mais sentido. Toda indicação que entrar por ele é atribuída a você automaticamente, gerando <strong>10% de comissão</strong> a cada cliente fechado.<br><br>
+          <strong>Seu cupom de desconto:</strong> [CUPOM]<br>
+          Além do link, você tem um cupom exclusivo que garante <strong>10% de desconto</strong> para os seus seguidores em qualquer serviço da Amorim. Compartilha com quem você sentir que pode precisar  é uma forma de entregar valor real para quem te acompanha.
+        </div>
+        <p>Qualquer dúvida é só me chamar no WhatsApp: <strong>[número]</strong>. Estou aqui.</p>
+        <p>Um abraço,<br><strong>[Seu Nome]</strong></p>
+        <p class="eps">P.S.: Se alguém da sua audiência te perguntar sobre imigração ou cidadania no direct, não precisa responder  é só compartilhar o link ou o cupom e a Amorim cuida do resto.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip"><strong>Quando enviar:</strong> Logo após o contrato assinado, sempre com o PDF do Kit Marketing em anexo e o link rastreável já ativo.</div>
+</section>
+
+<!-- ═══════════ 07  BANNERS ═══════════ -->
+<section class="section" id="banners">
+  <div class="sec-head">
+    <span class="sec-num">07</span>
+    <div class="sec-title">
+      <h2>Portal de Banners</h2>
+      <p>Central de materiais visuais para os influenciadores parceiros</p>
+    </div>
+  </div>
+  <a href="https://produtores-conteudo-material.netlify.app" target="_blank" class="lcard">
+    <div class="lch blue" data-bg="ART">
+      <div class="ltag neon">Central de Materiais</div>
+      <h3>Portal de Banners  Amorim Global</h3>
+      <p>Peças prontas por plataforma para os influenciadores parceiros baixarem e usarem</p>
+      <div class="lpills">
+        <span class="lpill">1080×1080 Feed</span>
+        <span class="lpill">1080×1920 Stories</span>
+        <span class="lpill">1280×720 YouTube</span>
+        <span class="lpill">1080×1350 Reels</span>
+        <span class="lpill">600×300 E<span>mail</span></span>
+        <span class="lpill">1200×627 LinkedIn</span>
+      </div>
+    </div>
+    <div class="lcf">
+      <div>
+        <h4>Portal de Materiais</h4>
+        <p>produtores-conteudo-material.netlify.app</p>
+      </div>
+      <span class="lbtn">Abrir portal →</span>
+    </div>
+  </a>
+</section>
+
+<!-- ═══════════ 08  BASE DE PARCEIROS ═══════════ -->
+<section class="section" id="parceiros">
+  <div class="sec-head">
+    <span class="sec-num">08</span>
+    <div class="sec-title">
+      <h2>Base de Parceiros</h2>
+      <p>Registro centralizado de todos os influenciadores ativos e em prospecção</p>
+    </div>
+  </div>
+  <a href="https://prestador-conteudo-base.netlify.app" target="_blank" class="lcard">
+    <div class="lch navy" data-bg="BASE">
+      <div class="ltag neon">Parceiros 2026</div>
+      <h3>Base de Influenciadores</h3>
+      <p>Perfis completos com métricas, compatibilidade de serviços e recomendações estratégicas por influenciador</p>
+      <div class="lms">
+        <div class="lm"><div class="mn">17</div><div class="ml">Influenciadores</div></div>
+        <div class="lm"><div class="mn">+2M</div><div class="ml">Alcance</div></div>
+        <div class="lm"><div class="mn">16</div><div class="ml">Leads</div></div>
+        <div class="lm"><div class="mn">8</div><div class="ml">Países</div></div>
+      </div>
+    </div>
+    <div class="lcf">
+      <div>
+        <h4>Base de Parceiros  Portal</h4>
+        <p>prestador-conteudo-base.netlify.app</p>
+      </div>
+      <span class="lbtn">Abrir portal →</span>
+    </div>
+  </a>
+
+  <a href="https://docs.google.com/document/d/12_lrhX0X2XYOoo1gDRnOaxH07C6ZqQJVjguH-FtkPzo/edit?tab=t.0#heading=h.mwj8xmknptcl" target="_blank" class="lcard" style="margin-top:14px;display:block">
+    <div class="lch navy" data-bg="DOC" style="background:linear-gradient(135deg,#1a2150,#0a3060)">
+      <div class="ltag neon">Google Docs</div>
+      <h3>Matriz de Influenciadores</h3>
+      <p>Documento-fonte com todos os dados que alimentam o portal de parceiros</p>
+      <div class="lpills">
+        <span class="lpill">Cadastro completo</span>
+        <span class="lpill">Dados de nicho</span>
+        <span class="lpill">Métricas por canal</span>
+        <span class="lpill">Status da parceria</span>
+      </div>
+    </div>
+    <div class="lcf">
+      <div>
+        <h4>Matriz  Google Docs</h4>
+        <p>Fonte de dados que abastece o portal de parceiros</p>
+      </div>
+      <span class="lbtn">Abrir matriz →</span>
+    </div>
+  </a>
+  <div class="tip"><strong>Manutenção:</strong> Atualizar semanalmente. Todo novo influenciador entra como "Prospecção" e avança conforme o fluxo da Seção 01.</div>
+</section>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <div class="df-logo">Amorim <span class="g">Global</span> × Influenciadores</div>
+</div>
+
+</main>
+
+<script>
+window.addEventListener('scroll', function() {
+  var el = document.getElementById('prog');
+  if (el) {
+    var pct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    el.style.transform = 'scaleX(' + pct + ')';
+  }
+});
+
+document.querySelectorAll('.section').forEach(function(s) {
+  new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        document.querySelectorAll('.nl').forEach(function(l) {
+          l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+        });
+      }
+    });
+  }, { threshold: 0.3 }).observe(s);
+});
+
+function toggleEml(id) {
+  var el = document.getElementById(id);
+  el.classList.toggle('open');
+  var hint = el.querySelector('.ehint');
+  if (hint) hint.textContent = el.classList.contains('open') ? 'Clique para fechar ↑' : 'Clique para expandir ↓';
+}
+
+function toggleAcc(t) {
+  t.parentElement.classList.toggle('open');
+}
+</script>
+</body>
+</html>
